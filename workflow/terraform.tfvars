@@ -1,0 +1,5 @@
+project_id     = "glossy-receiver-468100-d6"
+region         = "us-central1"
+bucket_name    = "ganga0501-test-bucket"
+source_prefix  = "ganga0501-test-bucket/target-folder/"
+dest_prefix    = "ganga0501-test-bucket/source-folder/"

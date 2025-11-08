@@ -1,0 +1,20 @@
+main:
+  params: [args]  # single argument
+  steps:
+    - list_files:
+        call: googleapis.storage.v1.objects.list
+        args:
+          bucket: ${args.bucket}
+          prefix: ${args.source_prefix}
+        result: files
+
+    - loop:
+        for: file in ${files.items}
+        steps:
+          - copy_file:
+              call: googleapis.storage.v1.objects.copy
+              args:
+                sourceBucket: ${args.bucket}
+                sourceObject: ${file.name}
+                destinationBucket: ${args.bucket}
+                destinationObject: ${args.dest_prefix}+"/" + file.name
